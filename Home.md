@@ -16,7 +16,7 @@ Cotton is specialized to help you do more Vaadin in less time, while giving you 
 
 The name Cotton comes from the german idiom **"jmd. in Watte packen"** (eng: **"to wrap someone into cotton wool"**), meaning "to pamper someone" in a sense of keeping someone away from unpleasant experiences.
 
-## Hura Dependency Injection is integrated - Why I want to have DI in my frontend (and if I have to: seriously, whats wrong about using something more common) ?
+## Hura Dependency Injection is integrated - Why would I want to have DI in my frontend (and if I have to: seriously, whats wrong about using something more common) ?
 
 ### Why DI at all
 
