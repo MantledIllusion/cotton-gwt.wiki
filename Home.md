@@ -2,6 +2,8 @@
 
 Cotton is a Vaadin-based web-frontend framework, mainly suited for RIAs (Rich Internet Applications). It combines the extensive web-capabilities of Vaadin with [Hura](https://github.com/MantledIllusion/hura), a DI (Dependency Injection) framework for frontend injection.
 
+**>>> If you want to start with seeing how Cotton frontends are build**, have a look at the [Cotton-Demo Wiki](https://github.com/MantledIllusion/cotton-demo/wiki); it supplies you with in-depth Cotton tutorials and demo-code ready to check out!
+
 ## Vaadin based? Why even extend Vaadin?
 
 Vaadin in itself is an awesome framework targeted to offer Java developers easy web frontend creation with the advantage of only having to struggle with web-specifics when it is absolutely necessary.
