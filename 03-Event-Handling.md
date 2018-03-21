@@ -8,7 +8,7 @@ When looking at the event handling, the VP part of MVP is the thing to focus on 
 
 **_com.mantledillusion.vaadin.cotton.viewpresenter.View_** and **_com.mantledillusion.vaadin.cotton.viewpresenter.Presenter_** are there for you for exactly that purpose.
 
-Everything basing on **_com.vaadin.ui.AbstractComponent_** can be listened to by a presenter, whcih means that everything out of the Vaadin default component set will work and additional to that every custom component you might fetch from the web.
+Everything basing on **_com.vaadin.ui.AbstractComponent_** can be listened to by a presenter, which means that everything out of the Vaadin default component set will work; additionally, every custom component you might fetch from the web works as well.
 
 Instead of manually adding listeners to components to listen to them (and such blurring the borders between V and P), components are registered as "active components" on the view. On the presenter, a simple method annotated with **@_com.mantledillusion.vaadin.cotton.viewpresenter.Listen_** is enough to receive any event automatically, allowing loose coupling between presenter and view.
 
