@@ -9,7 +9,7 @@ This chapter contains information on how Hura's DI mechanism can help building C
 
 Hura's base mechanics are similar to the ones of known, already established DI frameworks.
 
-The basis for injection is the _@Inject_ annotation (**_com.mantledillusion.injection.hura.annotation.Inject_** to be precise).
+The basis for injection is the _@Inject_ annotation (**_com.mantledillusion.injection.hura.annotation.Inject_** to be precise, not the one from **javax**).
 
 Define a field that is annotated with _@Inject_ in a class that is instantiated for beans, and the field will be injected.
 
@@ -30,7 +30,7 @@ The first applicable constructor found will be used for bean instantiation, wher
 * The visibility has to be public; if it is not, the constructor has to be annotated with _@Construct_ to ensure that the creator if the class explicitly wanted Hura to use this non-visible constructor (this can be extremely useful for classes that always have to be injected instead of instantiated using ```new()```).
 * There are no constructor parameters; if there are, each and every one of them has to be annotated with _@Inject_, so they can be retrieved via injection and then given to the constructor.
 
-If beans have to be predefined, a _**Blueprint**_ (_**com.mantledillusion.injection.hura.Blueprint**_) has to be used.
+If beans have to be predefined, a **_Blueprint_** has to be used.
 
 
 ### Difference 2: Singletons
