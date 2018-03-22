@@ -1,4 +1,4 @@
-#Web Environment
+# Web Environment
 
 Vaadin itself has the prime advantage of Java developers only needing to struggle with web stuff if they absolutely need to. Cotton follows this strategy and goes down that path even further, for a lot of situations where developers have to touch stuff so webby even Vaadin does not hide it.
 
