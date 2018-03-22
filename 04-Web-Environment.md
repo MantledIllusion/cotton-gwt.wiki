@@ -41,8 +41,8 @@ Instead of using the browser notification trick many websites are doing, the **_
 
 Hiding sensitive information from unauthorized users can be a tough thing to do, and its complexity often enough causes lots of weird code winding through every class handling such information.
 
-In Cotton, you can allow the **_CottonUI_** to handle log in/out of your users. Your user will need to implement the **_User_** interface has just one method: _hasRights()_.
+In Cotton, you can allow the **_CottonUI_** to handle log in/out of your users. Your user will need to implement the **_User_** interface that has just one method: _hasRights()_.
 
-Using this method enables checking rights against logged in users on the fly, not only allowing simple call like **_WebEnv_**.**_isLoggedIn()_** or **_WebEnv_**._getLoggedInUser()_ for the developers convenience; it allows the **_CottonUI_** to offer more in-depth functionality.
+Using this method enables checking rights against logged in users on the fly, not only allowing simple call like **_WebEnv_**.**_isLoggedIn()_** or **_WebEnv_**._getLoggedInUser()_ for the developer's convenience; it allows the **_CottonUI_** to offer more in-depth functionality.
 
-Using the _@Restricted_ annotation on **_View_** implementations allows per-view limitation of what a user with a specific set of rights can see; not only when the **_View_** is _@Addressed_, but also on every single one of its sub **_View_** instances.
+Using the _@Restricted_ annotation on **_View_** implementations allows per-view limitation of what a user with a specific set of rights can see, not only when the **_View_** is _@Addressed_; but also on every single one of its possible sub **_View_** instances.
