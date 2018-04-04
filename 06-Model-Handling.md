@@ -41,9 +41,9 @@ public interface ModelProperties {
 	public static final DefiniteModelProperty<Model, ObjectToBind> OBJECTTOBIND = SUBSUB.registerChild(
 			subSub-> subSub.getObjectToBind(), (subSub, objectToBind) -> subSub.setObjectToBind(objectToBind));
 
-	public static final DefiniteModelProperty<Model, Sub> STRINGVALUE = OBJECTTOBIND.registerChild(
+	public static final DefiniteModelProperty<Model, String> STRINGVALUE = OBJECTTOBIND.registerChild(
 			objectToBind-> objectToBind.getStringValue(), (objectToBind, s) -> objectToBind.setStringValue(s));
 }
 ```
 
-See? The model's structure is stored once, cleanly and safely; from that moment on it's smooth sailing.
+See? The model's structure is stored once, cleanly and safely; from that moment on it's smooth sailing. Since epiphy is a seperate, small library, you can ship your API dependency with such a property model so both frontend and backend can benefit.
