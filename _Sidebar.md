@@ -4,3 +4,4 @@
 * [03 Event Handling](https://github.com/MantledIllusion/cotton/wiki/03-Event-Handling)
 * [04 Web Environment](https://github.com/MantledIllusion/cotton/wiki/04-Web-Environment)
 * [05 Components](https://github.com/MantledIllusion/cotton/wiki/05-Components)
+* [06 Model Handling](https://github.com/MantledIllusion/cotton/wiki/06-Model-Handling)
