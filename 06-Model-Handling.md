@@ -14,7 +14,7 @@ So instead of the awful spaghetti code...
 
 ```java
 String value = null;
-if (model.getSub() != null && model.getSub().getSubSub() != null && model.getSub().getSubSub().getObjectToBind() != null)
+if (model != null && model.getSub() != null && model.getSub().getSubSub() != null && model.getSub().getSubSub().getObjectToBind() != null)
 	value = model.getSub().getSubSub().getObjectToBind().getStringValue();
 }
 ```
@@ -46,4 +46,4 @@ public interface ModelProperties {
 }
 ```
 
-See? The model's structure is stored once; from that moment on it's smooth sailing.
+See? The model's structure is stored once, cleanly and safely; from that moment on it's smooth sailing.
