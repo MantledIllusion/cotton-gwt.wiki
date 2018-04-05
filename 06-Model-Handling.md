@@ -88,3 +88,12 @@ The first stage is executed in real time as the user is typing. When the binding
 The second stage is triggered when the **_validate()_** method is called on a **_ModelContainer_** or **_ModelAccessor_** and the first stage does not declare any error, so the raw input is valid. The call applies a specifiable set of **_PropertyValidator_** instances on the model as a whole. Every validator has access to every **_ModelProperty_** and can create errors for every property as well and the errors raised are automatically displayed on the fields bound to their respective properties.
 
 During the second stage, every **_PropertyValidator_** may even define other **_PropertyValidator_** instances that have to run beforehand; Cotton will execute all validators of the set in an order that fits for everyone, with circlic dependencies being detected automatically.
+
+
+### Backend validation, Frontend Display
+
+If your application is planned at a bigger scale, you might want to do the business validation in a middleware or backend to keep the frontend-backend architecture clean. This can be a hassle, because when the backend returns its validation results, you will need to find the corresponding frontend fields again to show them on.
+
+Since errors are created on **_ModelProperty_** in Cotton instead on fields directly and since those properties are from the seperate library epiphy, you can add the model property tree to your backend's API and return a key->value list when validation, or to be more precise, a propertyname->error list.
+
+This has the advantage of being able to simply use the root model property to look up the child properties by their name. The frontend can implement one **_PropertyValidator_** that calls the backend for validation. It then assigns the validation errors found by the backend to their correct properties by looking them up by their name. Cotton will take care of showing them on the correct components -done.
