@@ -31,18 +31,18 @@ String value = STRINGVALUE.get(model, true);
 ```java
 public interface ModelProperties {
 
-	public static final DefiniteModelProperty<Model, Model> MODEL = ModelProperty.rootChild();
+	public static final ReadOnlyModelProperty<Model, Model> MODEL = ModelProperty.rootChild();
 
-	public static final DefiniteModelProperty<Model, Sub> SUB = MODEL.registerChild(
+	public static final ModelProperty<Model, Sub> SUB = MODEL.registerChild(
 			model -> model.getSub(), (model, sub) -> model.setSub(sub));
 
-	public static final DefiniteModelProperty<Model, SubSub> SUBSUB = SUB.registerChild(
+	public static final ModelProperty<Model, SubSub> SUBSUB = SUB.registerChild(
 			sub-> sub.getSubSub(), (model, subSub) -> sub.setSubSub(subSub));
 
-	public static final DefiniteModelProperty<Model, ObjectToBind> OBJECTTOBIND = SUBSUB.registerChild(
+	public static final ModelProperty<Model, ObjectToBind> OBJECTTOBIND = SUBSUB.registerChild(
 			subSub-> subSub.getObjectToBind(), (subSub, objectToBind) -> subSub.setObjectToBind(objectToBind));
 
-	public static final DefiniteModelProperty<Model, String> STRINGVALUE = OBJECTTOBIND.registerChild(
+	public static final ModelProperty<Model, String> STRINGVALUE = OBJECTTOBIND.registerChild(
 			objectToBind-> objectToBind.getStringValue(), (objectToBind, s) -> objectToBind.setStringValue(s));
 }
 ```
@@ -57,6 +57,10 @@ In Cotton you inject a **_ModelContainer_** singleton bean, which (as the name s
 The **_ModelContainer_** singleton will then be referenced by 0->n **_ModelAccessor_** instances which allow building and binding components to one **_ModelProperty_** each. This allows having the container in a **_Presenter_** high in the application's bean hierarchy, while downstream **_View_** beans can each have an accessor referencing the container.
 
 It automatically results in a clean seperation of M->V and M->P for the MVP pattern of the application.
+
+The **_ModelAccessor_** can bind every type of property to any type implementing Vaadin's **_HasValue_** interface and for every default Vaadin **_HasValue_** **_Component_** (**_TextField_**, **_ComboBox_**, etc) there is a factory method for fast in-line build&bind.
+
+In addition to just controller data between model<->component, the binding will also control the components activity; if there is no model in the container, the field will automatically be cleared and disabled. Also, if the bound property is read-only, the field will be read-only as well.
 
 
 ## Validation
